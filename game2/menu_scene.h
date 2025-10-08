@@ -2,9 +2,15 @@
 
 #include"scene.h"
 #include"scene_manager.h"
+#include"atlas.h"
+#include"camera.h"
+#include"animation.h"
+#include"timer.h"
 #include<iostream>
 
 extern SceneManager scene_manager;
+
+extern IMAGE img_menu_background;
 
 class MenuScene :public Scene
 {
@@ -14,30 +20,31 @@ public:
 
 	void on_enter()
 	{
-		std::cout << "进入主菜单" << std::endl;
+		mciSendString(_T("play bgm_menu repeat from 0"), NULL, 0, NULL);
 	}
 
-	void on_update()
+	void on_update(int delta)
 	{
-		std::cout << "主菜单正在运行..." << std::endl;
+
 	}
 
-	void on_draw()
+	void on_draw(const Camera& camera)
 	{
-		outtextxy(10, 10, _T("主菜单绘图内容"));
+		putimage(0, 0, &img_menu_background);
 	}
 
 	void on_input(const ExMessage& msg)
 	{
 		if (msg.message == WM_KEYDOWN)
 		{
-			scene_manager.switch_to(SceneManager::SceneType::Game);
+			mciSendString(_T("play ui_confirm from 0"), NULL, 0, NULL);
+			scene_manager.switch_to(SceneManager::SceneType::Selector);
 		}
 	}
 
 	void on_exit()
 	{
-		std::cout << "主菜单退出" << std::endl;
+
 	}
 private:
 
